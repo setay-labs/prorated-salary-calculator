@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="3jApqZOtScn9SAin-lsRWq71JZSx7ffdME8_0mI-U0U" />
+  <title>Prorated Salary &amp; Paycheck Calculator | Setay Labs</title>
+  <meta name="description" content="Calculate prorated salary, partial pay-period gross pay, implied daily and hourly rates, and estimated net take-home pay for mid-period starts, exits, and unpaid time off.">
+  <link rel="canonical" href="https://setaylabs.org/prorated-salary-calculator/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Prorated Salary &amp; Paycheck Calculator | Setay Labs">
+  <meta property="og:description" content="Compute exact partial pay-period gross pay, period daily rate, annualized daily and hourly equivalents, and estimated net paycheck for any pay schedule.">
+  <meta property="og:url" content="https://setaylabs.org/prorated-salary-calculator/">
+  <meta property="og:site_name" content="Setay Labs">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Prorated Salary &amp; Paycheck Calculator | Setay Labs">
+  <meta name="twitter:description" content="Calculate prorated salary, daily rate, hourly equivalent, and estimated net pay for partial pay periods.">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7444032522988220" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Prorated Salary & Paycheck Calculator",
+    "url": "https://setaylabs.org/prorated-salary-calculator/",
+    "description": "Free online prorated salary and paycheck calculator for semi-monthly, bi-weekly, monthly, and weekly pay schedules.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Setay Labs",
+      "url": "https://setaylabs.org/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do employers calculate prorated salary for a partial pay period?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most employers divide the annual salary by the number of pay periods per year (24 for semi-monthly, 26 for bi-weekly, 12 for monthly, or 52 for weekly) to find the full-period gross pay, then multiply by the ratio of net days paid to total days in that pay period."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should prorated salary be based on workdays or calendar days?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Workday proration (counting Monday through Friday business days in the period, or 260 workdays per year) is the standard payroll practice for salaried office roles because it aligns pay with scheduled shifts. Calendar-day proration (dividing by 28 to 31 days in the month or 365 days per year) is sometimes used for executive contracts or monthly stipends."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does a semi-monthly daily rate vary from month to month?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On a semi-monthly schedule, each full paycheck is fixed at annual salary divided by 24, regardless of whether the half-month contains 10, 11, or 12 workdays. Dividing that fixed paycheck by 10 workdays yields a higher per-day rate than dividing it by 12 workdays."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When can an employer deduct pay from an exempt salaried employee?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under U.S. Fair Labor Standards Act (FLSA) rules, an employer may pay a proportionate part of an exempt employee's full salary for the time actually worked in the initial or terminal week of employment, and may make full-day deductions for personal absences or unpaid FMLA leave, but generally cannot dock pay for partial-day absences."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does unpaid time off affect a prorated paycheck?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Unpaid days off reduce your net paid days in the pay period. For example, if you work 10 scheduled days in a bi-weekly period but take 2 unpaid days off, your net paid days drop to 8 out of 10, reducing your gross pay for that period to 80 percent of the full period gross."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are federal and state taxes withheld differently on a prorated paycheck?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Payroll software typically annualizes each paycheck as if you earned that exact amount every pay period. Because a prorated check is smaller than a normal full-period check, automated federal and state income tax withholding percentages are often temporarily lower, while FICA taxes (6.2 percent Social Security up to the wage base and 1.45 percent Medicare) remain flat percentages."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #1E293B;
+      --text-muted: #475569;
+      --accent: #0F4C81;
+      --accent-hover: #0A365C;
+      --accent-soft: #EFF6FF;
+      --pass: #0F766E;
+      --pass-bg: #CCFBF1;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius: 10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px 32px; }
+    .site-nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px 16px; padding: 12px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .site-brand { font-weight: 700; font-size: 1.05rem; color: var(--accent); text-decoration: none; letter-spacing: -0.01em; }
+    .site-nav-links { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .site-nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 6px 4px; }
+    .site-nav-links a:hover { color: var(--accent); text-decoration: underline; }
+    header.page-header { margin-bottom: 20px; }
+    .eyebrow {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--accent); background: var(--accent-soft);
+      border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 3.2vw, 2.2rem); line-height: 1.2; color: var(--text-primary); letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--text-muted); max-width: 72ch; font-size: 1rem; }
+    .presets-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+    .presets-label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-right: 4px; }
+    .preset-btn {
+      min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text-secondary); font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; box-shadow: var(--shadow-card); transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+    }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .workspace-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-card); min-width: 0; }
+    .card-title { margin: 0 0 14px; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .field label { font-size: 0.86rem; font-weight: 600; color: var(--text-secondary); }
+    .field-hint { font-size: 0.78rem; color: var(--text-muted); }
+    .field input, .field select {
+      width: 100%; min-height: 44px; padding: 9px 12px; font-size: 0.98rem; color: var(--text-primary);
+      background: var(--surface); border: 1px solid var(--border-strong); border-radius: 8px; font-variant-numeric: tabular-nums;
+    }
+    .field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    .validation-banner { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; font-weight: 500; display: none; }
+    .validation-banner.warn { display: block; background: var(--warn-bg); color: var(--warn); border: 1px solid #FDE68A; }
+    .validation-banner.danger { display: block; background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; }
+    .hero-result { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 14px; }
+    .hero-label { font-size: 0.84rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-value { font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 800; color: var(--accent); line-height: 1.15; margin: 4px 0; font-variant-numeric: tabular-nums; }
+    .hero-sub { font-size: 0.9rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .status-pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .status-pill.pass { background: var(--pass-bg); color: var(--pass); }
+    .status-pill.warn { background: var(--warn-bg); color: var(--warn); }
+    .status-pill.danger { background: var(--danger-bg); color: var(--danger); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi-box { border: 1px solid var(--border); border-radius: 8px; padding: 11px 12px; background: var(--surface); min-width: 0; }
+    .kpi-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-bottom: 2px; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .kpi-note { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .btn-primary, .btn-secondary {
+      flex: 1 1 150px; min-height: 44px; padding: 10px 14px; border-radius: 8px;
+      font-size: 0.92rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; text-align: center;
+    }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text-secondary); border-color: var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .copy-feedback { margin-top: 8px; font-size: 0.84rem; font-weight: 600; color: var(--pass); min-height: 1.2em; }
+    .visual-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-bottom: 28px; }
+    .diagram-wrap { width: 100%; overflow: hidden; }
+    .diagram-wrap svg { width: 100%; height: auto; display: block; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+    table.data-table th, table.data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    table.data-table th { background: var(--surface-subtle); color: var(--text-secondary); font-weight: 700; font-size: 0.84rem; }
+    table.data-table td.num, table.data-table th.num { text-align: right; }
+    section.guide-content { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 24px; box-shadow: var(--shadow-card); margin-bottom: 28px; }
+    section.guide-content h2 { margin: 26px 0 10px; font-size: 1.35rem; color: var(--text-primary); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    section.guide-content h2:first-child { margin-top: 0; }
+    section.guide-content h3 { margin: 18px 0 6px; font-size: 1.06rem; color: var(--text-primary); }
+    section.guide-content p { margin: 0 0 12px; color: var(--text-secondary); }
+    section.guide-content ul, section.guide-content ol { margin: 0 0 14px; padding-left: 22px; color: var(--text-secondary); }
+    section.guide-content li { margin-bottom: 6px; }
+    .callout { background: var(--surface-subtle); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 0.94rem; color: var(--text-secondary); }
+    .formula-box { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88rem; color: var(--text-primary); margin: 12px 0; overflow-x: auto; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 12px 0 16px; }
+    .faq-item { border-top: 1px solid var(--border); padding: 12px 0; }
+    .faq-item:first-of-type { border-top: none; }
+    .source-list a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .source-list a:hover { text-decoration: underline; }
+    nav.portfolio-bar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-card); margin-bottom: 20px; }
+    .portfolio-heading { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin: 0 0 10px; }
+    .portfolio-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .portfolio-pill {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-subtle); color: var(--text-secondary);
+      text-decoration: none; font-size: 0.86rem; font-weight: 600;
+    }
+    .portfolio-pill:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .portfolio-pill.current { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    footer.site-footer { border-top: 1px solid var(--border); padding: 18px 0 28px; font-size: 0.88rem; color: var(--text-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+    .footer-links a { color: var(--text-secondary); text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+    aside.mobile-quick-dock { display: none; }
+    @media (max-width: 860px) {
+      .workspace-grid, .visual-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 768px) {
+      body { padding-bottom: 96px; }
+      .form-grid, .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+      aside.mobile-quick-dock {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        background: var(--surface); border-top: 1px solid var(--border-strong);
+        box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08); padding: 10px 16px;
+      }
+      .dock-metric { min-width: 0; }
+      .dock-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+      .dock-value { font-size: 1.15rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .dock-sub { font-size: 0.75rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+      .dock-btn { min-height: 44px; padding: 8px 14px; border-radius: 8px; border: none; background: var(--accent); color: #FFFFFF; font-size: 0.86rem; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="site-nav" aria-label="Primary site navigation">
+      <a class="site-brand" href="https://setaylabs.org/">Setay Labs</a>
+      <div class="site-nav-links">
+        <a href="https://setaylabs.org/#calculators">Calculators</a>
+        <a href="https://setaylabs.org/#electrical-trades">Electrical &amp; Trades</a>
+        <a href="https://setaylabs.org/#finance-tax">Finance &amp; Tax</a>
+        <a href="https://setaylabs.org/guides/">Guides</a>
+        <a href="https://setaylabs.org/about/">About</a>
+      </div>
+    </nav>
+
+    <header class="page-header">
+      <span class="eyebrow">Finance &amp; Payroll Engineering</span>
+      <h1>Prorated Salary &amp; Paycheck Calculator</h1>
+      <p class="subtitle">Calculate exact partial pay-period gross pay, implied daily and hourly rates, and estimated net take-home pay for mid-period start dates, departures, and unpaid time off.</p>
+    </header>
+
+    <div class="presets-bar" role="group" aria-label="Common proration scenarios">
+      <span class="presets-label">Scenarios:</span>
+      <button type="button" class="preset-btn active" data-preset="midMonthSemi">Mid-Month Start Semi-Monthly</button>
+      <button type="button" class="preset-btn" data-preset="biweeklyPartial">Bi-Weekly 6 of 10 Days</button>
+      <button type="button" class="preset-btn" data-preset="monthlyCalendar">Monthly Calendar Proration</button>
+      <button type="button" class="preset-btn" data-preset="unpaidPto">2 Unpaid PTO Days</button>
+    </div>
+
+    <main>
+      <div class="workspace-grid">
+        <section class="card" aria-labelledby="inputs-heading">
+          <h2 class="card-title" id="inputs-heading">Salary &amp; Pay Period Inputs</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="annualSalary">Annual Base Salary ($)</label>
+              <input type="number" id="annualSalary" min="1000" max="2000000" step="500" value="96000">
+              <span class="field-hint">Range: $1,000 to $2,000,000</span>
+            </div>
+
+            <div class="field">
+              <label for="payFrequency">Pay Frequency</label>
+              <select id="payFrequency">
+                <option value="semimonthly" selected>Semi-Monthly (24/yr)</option>
+                <option value="biweekly">Bi-Weekly (26/yr)</option>
+                <option value="monthly">Monthly (12/yr)</option>
+                <option value="weekly">Weekly (52/yr)</option>
+              </select>
+              <span class="field-hint">Determines full-period gross</span>
+            </div>
+
+            <div class="field">
+              <label for="prorationMethod">Daily Rate Basis</label>
+              <select id="prorationMethod">
+                <option value="workdays" selected>Workdays (260/yr)</option>
+                <option value="calendar">Calendar Days (365/yr)</option>
+              </select>
+              <span class="field-hint">Used for annualized daily &amp; hourly</span>
+            </div>
+
+            <div class="field">
+              <label for="totalPeriodDays">Total Days in Period</label>
+              <input type="number" id="totalPeriodDays" min="1" max="31" step="1" value="11">
+              <span class="field-hint">Workdays or calendar days (1–31)</span>
+            </div>
+
+            <div class="field">
+              <label for="daysWorked">Days Worked in Period</label>
+              <input type="number" id="daysWorked" min="0" max="31" step="1" value="7">
+              <span class="field-hint">Scheduled days active (0–31)</span>
+            </div>
+
+            <div class="field">
+              <label for="unpaidDaysOff">Unpaid Days Off</label>
+              <input type="number" id="unpaidDaysOff" min="0" max="31" step="1" value="0">
+              <span class="field-hint">Subtracted from days worked</span>
+            </div>
+
+            <div class="field">
+              <label for="hoursPerDay">Standard Hours per Day</label>
+              <input type="number" id="hoursPerDay" min="1" max="16" step="0.5" value="8">
+              <span class="field-hint">Typical full-time: 8 hrs</span>
+            </div>
+
+            <div class="field">
+              <label for="estimatedWithholdingPct">Est. Tax &amp; Withholding (%)</label>
+              <input type="number" id="estimatedWithholdingPct" min="0" max="60" step="0.5" value="24">
+              <span class="field-hint">Federal + State + FICA (0–60%)</span>
+            </div>
+          </div>
+
+          <div id="validationBanner" class="validation-banner" role="alert"></div>
+        </section>
+
+        <section class="card" aria-labelledby="results-heading">
+          <h2 class="card-title" id="results-heading">
+            <span>Prorated Paycheck Summary</span>
+            <span id="statusPill" class="status-pill pass">Partial Period</span>
+          </h2>
+
+          <div class="hero-result">
+            <div class="hero-label">Prorated Gross Pay</div>
+            <div class="hero-value" id="proratedGrossDisplay">$2,545.45</div>
+            <div class="hero-sub" id="prorationMetaDisplay">7 of 11 days paid (63.64% of $4,000.00 full period)</div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">Est. Net Take-Home</div>
+              <div class="kpi-value" id="estimatedNetDisplay">$1,934.55</div>
+              <div class="kpi-note" id="withholdingDisplay">Withholding: -$610.91 (24.0%)</div>
+            </div>
+
+            <div class="kpi-box">
+              <div class="kpi-label">Full Pay-Period Gross</div>
+              <div class="kpi-value" id="fullPeriodDisplay">$4,000.00</div>
+              <div class="kpi-note" id="periodsPerYearDisplay">24 pay periods per year</div>
+            </div>
+
+            <div class="kpi-box">
+              <div class="kpi-label">Period Daily Rate</div>
+              <div class="kpi-value" id="periodDailyDisplay">$363.64</div>
+              <div class="kpi-note" id="periodDailyNote">Full period across 11 days</div>
+            </div>
+
+            <div class="kpi-box">
+              <div class="kpi-label">Implied Hourly Rate</div>
+              <div class="kpi-value" id="impliedHourlyDisplay">$46.15</div>
+              <div class="kpi-note" id="annualizedDailyNote">Annualized: $369.23 per day</div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="copySpecBtn">Copy Paycheck Breakdown</button>
+            <button type="button" class="btn-secondary" id="copyLinkBtn">Copy Shareable Link</button>
+          </div>
+          <div id="copyFeedback" class="copy-feedback" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <div class="visual-grid">
+        <section class="card" aria-labelledby="diagram-heading">
+          <h2 class="card-title" id="diagram-heading">Pay Period Proration Visual</h2>
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 520 175" role="img" aria-labelledby="svgTitle svgDesc">
+              <title id="svgTitle">Pay Period Proration Proportion Diagram</title>
+              <desc id="svgDesc">Horizontal bar comparing net paid days to total days in the pay period and showing full-period versus prorated gross pay.</desc>
+              <rect x="0" y="0" width="520" height="175" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+              <text x="18" y="28" font-size="13" font-weight="700" fill="#0F172A">Pay Period Coverage</text>
+              <text id="svgRatioText" x="502" y="28" font-size="13" font-weight="700" fill="#0F4C81" text-anchor="end">63.64% Paid</text>
+
+              <rect x="18" y="42" width="484" height="34" rx="6" fill="#E2E8F0" />
+              <rect id="svgPaidRect" x="18" y="42" width="308" height="34" rx="6" fill="#0F4C81" />
+              <rect id="svgUnpaidRect" x="326" y="42" width="0" height="34" fill="#B45309" />
+
+              <text id="svgPaidLabel" x="26" y="64" font-size="12" font-weight="700" fill="#FFFFFF">7 paid days</text>
+
+              <rect x="18" y="96" width="12" height="12" rx="2" fill="#0F4C81" />
+              <text x="36" y="106" font-size="12" fill="#1E293B">Net Paid Days</text>
+
+              <rect x="150" y="96" width="12" height="12" rx="2" fill="#B45309" />
+              <text x="168" y="106" font-size="12" fill="#1E293B">Unpaid Time Off</text>
+
+              <rect x="296" y="96" width="12" height="12" rx="2" fill="#CBD5E1" />
+              <text x="314" y="106" font-size="12" fill="#1E293B">Unworked Period Days</text>
+
+              <line x1="18" y1="124" x2="502" y2="124" stroke="#E2E8F0" />
+              <text x="18" y="146" font-size="12" fill="#475569">Prorated Gross:</text>
+              <text id="svgGrossVal" x="116" y="146" font-size="13" font-weight="700" fill="#0F172A">$2,545.45</text>
+              <text x="270" y="146" font-size="12" fill="#475569">Est. Net:</text>
+              <text id="svgNetVal" x="330" y="146" font-size="13" font-weight="700" fill="#0F766E">$1,934.55</text>
+            </svg>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="ledger-heading">
+          <h2 class="card-title" id="ledger-heading">Paycheck Calculation Ledger</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Line Item</th>
+                <th class="num">Amount / Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Full Pay-Period Gross</td>
+                <td class="num" id="tblFullGross">$4,000.00</td>
+              </tr>
+              <tr>
+                <td>Net Days Paid / Total Period Days</td>
+                <td class="num" id="tblDaysRatio">7 / 11 (63.64%)</td>
+              </tr>
+              <tr>
+                <td>Prorated Gross Pay</td>
+                <td class="num" id="tblProratedGross">$2,545.45</td>
+              </tr>
+              <tr>
+                <td>Estimated Tax &amp; Withholding</td>
+                <td class="num" id="tblWithholding">-$610.91</td>
+              </tr>
+              <tr>
+                <td><strong>Estimated Net Take-Home</strong></td>
+                <td class="num"><strong id="tblNetPay">$1,934.55</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <section class="guide-content" aria-labelledby="guide-heading">
+        <h2 id="guide-heading">How Prorated Salary Calculations Work in Payroll</h2>
+        <p>A <strong>prorated salary</strong> is the proportional share of an employee's regular paycheck earned when they do not work an entire pay period. This most commonly happens on a first paycheck after a mid-period start date, on a final paycheck following a resignation or termination, or during a pay cycle that includes approved unpaid leave of absence or unpaid personal time off.</p>
+        <p>Unlike hourly employees—who are paid strictly for recorded clock-in hours—salaried employees receive a fixed annualized compensation divided across a set number of pay cycles per year. When a partial period occurs, payroll departments convert that fixed period salary into a daily rate and multiply by the number of compensable days in the cycle. Verifying that number yourself is especially important when starting a new job mid-month or reviewing a final paycheck after giving notice, because a single miscounted business day can shift gross pay by hundreds of dollars.</p>
+
+        <div class="callout">
+          <strong>Educational Disclaimer:</strong> This calculator provides payroll and withholding estimates for planning and verification purposes only. It is not legal, human resources, or tax advice. Actual paychecks depend on your employer's written payroll policy, state final-paycheck statutes, pre-tax benefit deductions, and IRS Form W-4 elections. See our <a href="https://setaylabs.org/terms/">Terms of Use</a> for details.
+        </div>
+
+        <h2>Core Proration Formulas</h2>
+        <p>Every calculation in this tool runs on deterministic, transparent payroll math. By exposing both the period-specific daily rate and the annualized daily equivalent, you can reconcile your pay stub regardless of which convention your employer's HRIS or payroll provider uses:</p>
+        <div class="formula-box">
+Full Period Gross = Annual Salary / Pay Periods per Year
+Net Days Paid = max(0, min(Total Period Days, Days Worked) - Unpaid Days Off)
+Proration Ratio = Net Days Paid / Total Period Days
+Prorated Gross Pay = Full Period Gross × Proration Ratio
+Period Daily Rate = Full Period Gross / Total Period Days
+Annualized Daily Rate = Annual Salary / (260 if Workdays else 365)
+Implied Hourly Rate = Annualized Daily Rate / Standard Hours per Day
+Estimated Net Pay = Prorated Gross Pay × (1 - Withholding % / 100)
+        </div>
+        <p>Notice the order of operations for unpaid time off: <code>Days Worked</code> is first capped at <code>Total Period Days</code> so that you cannot accidentally credit more days than exist in the pay period, and <code>Unpaid Days Off</code> is then subtracted (floored at zero). The resulting <code>Net Days Paid</code> is divided by <code>Total Period Days</code> to yield the exact proration ratio.</p>
+
+        <h2>Pay Frequency Comparison</h2>
+        <p>Choosing the right pay frequency is essential because it changes both the full-period gross amount and how daily rates behave from month to month. Most U.S. salaried employees are paid either bi-weekly (26 checks per year, every other Friday) or semi-monthly (24 checks per year, typically on the 15th and last day of the month):</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Pay Schedule</th>
+                <th class="num">Periods / Year</th>
+                <th class="num">$96,000 Full Gross</th>
+                <th>Typical Period Length</th>
+                <th>Proration Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Semi-Monthly</strong></td>
+                <td class="num">24</td>
+                <td class="num">$4,000.00</td>
+                <td>10 to 12 workdays (13–16 calendar days)</td>
+                <td>Period daily rate shifts slightly each half-month</td>
+              </tr>
+              <tr>
+                <td><strong>Bi-Weekly</strong></td>
+                <td class="num">26</td>
+                <td class="num">$3,692.31</td>
+                <td>10 workdays (14 calendar days)</td>
+                <td>Consistent 10-workday denominator every cycle</td>
+              </tr>
+              <tr>
+                <td><strong>Monthly</strong></td>
+                <td class="num">12</td>
+                <td class="num">$8,000.00</td>
+                <td>20 to 23 workdays (28–31 calendar days)</td>
+                <td>Largest single check; calendar vs. workday gap matters</td>
+              </tr>
+              <tr>
+                <td><strong>Weekly</strong></td>
+                <td class="num">52</td>
+                <td class="num">$1,846.15</td>
+                <td>5 workdays (7 calendar days)</td>
+                <td>Simple 20% per workday increment</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Workday Proration vs. Calendar-Day Proration</h2>
+        <p>There are two distinct ways payroll systems define the denominator of a partial pay period, and understanding which one your employer uses prevents confusion when checking a partial pay stub:</p>
+        <ul>
+          <li><strong>Workday Proration (Standard for Salaried Staff):</strong> Counts only Monday–Friday business days (including paid company holidays that fall on weekdays). A standard 5-day workweek yields 260 workdays per year (52 weeks × 5 days). Because semi-monthly periods end on the 15th and last day of the month, a single half-month can contain 10, 11, or 12 workdays—for example, February 1–15 often has 10 or 11 workdays, while March 16–31 can have 11 or 12 workdays.</li>
+          <li><strong>Calendar-Day Proration:</strong> Counts every calendar day in the pay period (e.g., 15 or 16 days in a semi-monthly cycle, 28 to 31 days in a month, or 365 days in a year). This method is occasionally specified in employment contracts, physician agreements, academic appointments, or monthly housing and vehicle stipends.</li>
+        </ul>
+        <p>Our calculator separates the <em>period daily rate</em> (Full Period Gross divided by Total Days in Period) from the <em>annualized daily rate</em> (Annual Salary divided by 260 workdays or 365 calendar days). Comparing both helps you spot why a semi-monthly paycheck daily rate may differ slightly from your annualized daily value. For instance, on a $96,000 salary paid semi-monthly ($4,000 per period), an 11-workday half-month yields $363.64 per day, whereas a 10-workday half-month yields $400.00 per day, and the 260-workday annualized rate sits right in between at $369.23 per day.</p>
+
+        <h2>Worked Examples</h2>
+
+        <h3>Example 1: Mid-Month Start on a Semi-Monthly Schedule ($96,000/yr)</h3>
+        <p>Suppose you accept an offer at <strong>$96,000 per year</strong> paid semi-monthly (24 periods per year). You start on a Wednesday during a half-month that has <strong>11 total workdays</strong>, and you work <strong>7 days</strong> in that first period with 0 unpaid days off. Assuming 8 hours per day and 24% estimated total withholding:</p>
+        <ul>
+          <li>Full Pay-Period Gross: $96,000 / 24 = <strong>$4,000.00</strong></li>
+          <li>Proration Ratio: 7 / 11 = <strong>63.64%</strong></li>
+          <li>Prorated Gross Pay: $4,000.00 × (7 / 11) = <strong>$2,545.45</strong></li>
+          <li>Period Daily Rate: $4,000.00 / 11 = <strong>$363.64 per day</strong></li>
+          <li>Annualized Daily &amp; Hourly Rate (260 workdays): $369.23 per day / 8 = <strong>$46.15 per hr</strong></li>
+          <li>Estimated Withholding (24%): <strong>-$610.91</strong> → Estimated Net Pay: <strong>$1,934.55</strong></li>
+        </ul>
+
+        <h3>Example 2: Bi-Weekly Mid-Period Exit ($84,000/yr, 6 of 10 Workdays)</h3>
+        <p>Suppose an employee earning <strong>$84,000 per year</strong> on a bi-weekly schedule (26 periods per year) leaves after working <strong>6 out of 10 workdays</strong> in the final two-week cycle, with 22% estimated withholding:</p>
+        <ul>
+          <li>Full Pay-Period Gross: $84,000 / 26 = <strong>$3,230.77</strong></li>
+          <li>Proration Ratio: 6 / 10 = <strong>60.00%</strong></li>
+          <li>Prorated Gross Pay: $3,230.77 × 0.60 = <strong>$1,938.46</strong></li>
+          <li>Period Daily Rate &amp; Annualized Daily Rate: <strong>$323.08 per day</strong> ($40.38 per hr at 8 hrs/day)</li>
+          <li>Estimated Withholding (22%): <strong>-$426.46</strong> → Estimated Net Pay: <strong>$1,512.00</strong></li>
+        </ul>
+
+        <h3>Example 3: Monthly Calendar-Day Proration ($120,000/yr, 19 of 30 Days)</h3>
+        <p>Suppose a contract role pays <strong>$120,000 per year</strong> monthly (12 periods per year) using calendar-day proration in a 30-day month. The employee is active for <strong>19 calendar days</strong> with 26% estimated withholding:</p>
+        <ul>
+          <li>Full Pay-Period Gross: $120,000 / 12 = <strong>$10,000.00</strong></li>
+          <li>Proration Ratio: 19 / 30 = <strong>63.33%</strong></li>
+          <li>Prorated Gross Pay: $10,000.00 × (19 / 30) = <strong>$6,333.33</strong></li>
+          <li>Period Daily Rate: $10,000.00 / 30 = <strong>$333.33 per day</strong></li>
+          <li>Annualized Calendar Daily Rate (365 days): $120,000 / 365 = <strong>$328.77 per day</strong> ($41.10 per hr)</li>
+          <li>Estimated Withholding (26%): <strong>-$1,646.67</strong> → Estimated Net Pay: <strong>$4,686.67</strong></li>
+        </ul>
+
+        <h2>FLSA Rules, Pre-Tax Deductions &amp; Payroll Edge Cases</h2>
+        <p>Under the U.S. Fair Labor Standards Act (FLSA), exempt salaried employees must generally receive their full salary for any workweek in which they perform any work, without deductions for quality or quantity of work. However, federal regulations (29 CFR § 541.602) explicitly allow proration in two key situations: the <strong>initial week</strong> of employment and the <strong>terminal week</strong> of employment. In addition, full-day deductions are permitted when an exempt employee takes one or more full days off for personal reasons (other than sickness or disability), for unpaid disciplinary suspensions of one or more full days for workplace conduct rule infractions, or for unpaid leave under the Family and Medical Leave Act (FMLA).</p>
+        <p>By contrast, non-exempt salaried or hourly employees are paid strictly for hours worked, and overtime rules apply whenever hours exceed 40 in a workweek (or daily thresholds in states such as California). If you are unsure of your classification, check your offer letter or pay stub for "Exempt" versus "Non-Exempt" status.</p>
+        <p>When reviewing a prorated check, also verify how <strong>pre-tax benefit deductions</strong> are handled:</p>
+        <ol>
+          <li><strong>Percentage-Based Deductions:</strong> Traditional 401(k) or 403(b) contributions set as a percentage of gross pay scale down automatically in proportion to your prorated gross pay.</li>
+          <li><strong>Flat-Dollar Benefit Premiums:</strong> Medical, dental, vision, and life insurance premiums are typically fixed dollar amounts per pay period. On a small partial paycheck—such as working only 2 or 3 days at the end of a cycle—a full-period health insurance premium can take a much larger bite out of net take-home pay than expected, or in rare cases exceed the prorated gross and carry over as arrears to the next paycheck.</li>
+          <li><strong>Paid Holidays During Partial Periods:</strong> If you start on the Wednesday after a Monday company holiday, you are normally paid only from your actual start date forward unless your offer letter states otherwise. Conversely, if a paid holiday falls in the middle of your active employment during a partial period, most employers count that holiday as a paid workday.</li>
+        </ol>
+
+        <h2>How to Check Your Pay Stub Against This Calculator</h2>
+        <p>If your prorated paycheck looks slightly different from the calculator output, walk through these four verification steps before contacting payroll:</p>
+        <ul>
+          <li>Confirm whether your employer counts <strong>workdays in the specific period</strong> (which varies from 10 to 12 on a semi-monthly schedule) or uses a fixed 2,080-hour / 260-day annualized rate.</li>
+          <li>Check your <strong>pay period start and end dates</strong> on the pay stub—many employers pay one week in arrears, meaning your first check may cover only the first few days of onboarding rather than a full cycle.</li>
+          <li>Separate <strong>pre-tax deductions</strong> (medical, HSA, 401(k)) from tax withholding before comparing net take-home pay.</li>
+          <li>Remember that automated payroll tax tables annualize each individual check, which can cause federal and state income tax withholding on a small prorated check to be slightly lower than your normal effective tax rate.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <h3>How do employers calculate prorated salary for a partial pay period?</h3>
+          <p>Most employers divide the annual salary by the number of pay periods per year (24 for semi-monthly, 26 for bi-weekly, 12 for monthly, or 52 for weekly) to find the full-period gross pay, then multiply by the ratio of net days paid to total days in that pay period.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Should prorated salary be based on workdays or calendar days?</h3>
+          <p>Workday proration (counting Monday through Friday business days in the period, or 260 workdays per year) is the standard payroll practice for salaried office roles because it aligns pay with scheduled shifts. Calendar-day proration (dividing by 28 to 31 days in the month or 365 days per year) is sometimes used for executive contracts or monthly stipends.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Why does a semi-monthly daily rate vary from month to month?</h3>
+          <p>On a semi-monthly schedule, each full paycheck is fixed at annual salary divided by 24, regardless of whether the half-month contains 10, 11, or 12 workdays. Dividing that fixed paycheck by 10 workdays yields a higher per-day rate than dividing it by 12 workdays.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>When can an employer deduct pay from an exempt salaried employee?</h3>
+          <p>Under U.S. Fair Labor Standards Act (FLSA) rules, an employer may pay a proportionate part of an exempt employee's full salary for the time actually worked in the initial or terminal week of employment, and may make full-day deductions for personal absences or unpaid FMLA leave, but generally cannot dock pay for partial-day absences.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How does unpaid time off affect a prorated paycheck?</h3>
+          <p>Unpaid days off reduce your net paid days in the pay period. For example, if you work 10 scheduled days in a bi-weekly period but take 2 unpaid days off, your net paid days drop to 8 out of 10, reducing your gross pay for that period to 80 percent of the full period gross.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Are federal and state taxes withheld differently on a prorated paycheck?</h3>
+          <p>Payroll software typically annualizes each paycheck as if you earned that exact amount every pay period. Because a prorated check is smaller than a normal full-period check, automated federal and state income tax withholding percentages are often temporarily lower, while FICA taxes (6.2 percent Social Security up to the wage base and 1.45 percent Medicare) remain flat percentages.</p>
+        </div>
+
+        <h2>Authoritative Sources &amp; References</h2>
+        <ul class="source-list">
+          <li><a href="https://www.dol.gov/agencies/whd/flsa" target="_blank" rel="noopener noreferrer">U.S. Department of Labor — Fair Labor Standards Act (FLSA)</a></li>
+          <li><a href="https://www.dol.gov/agencies/whd/fact-sheets" target="_blank" rel="noopener noreferrer">U.S. Department of Labor — WHD Fact Sheets (Salary Basis &amp; Deductions)</a></li>
+          <li><a href="https://www.irs.gov/taxtopics/tc751" target="_blank" rel="noopener noreferrer">Internal Revenue Service — Topic No. 751 (Social Security and Medicare Withholding Rates)</a></li>
+          <li><a href="https://www.bls.gov/oes/" target="_blank" rel="noopener noreferrer">U.S. Bureau of Labor Statistics — Occupational Employment and Wage Statistics</a></li>
+        </ul>
+      </section>
+
+      <nav class="portfolio-bar" aria-label="Setay Labs Calculator Portfolio">
+        <p class="portfolio-heading">Setay Labs Free Engineering &amp; Finance Calculators</p>
+        <div class="portfolio-pills">
+          <a class="portfolio-pill" href="https://setaylabs.org/">Setay Labs Home</a>
+          <a class="portfolio-pill" href="https://setaylabs.org/solar-battery-calculator/">Solar &amp; Battery Bank</a>
+          <a class="portfolio-pill" href="https://setaylabs.org/ev-charger-breaker-calculator/">EV Charger Breaker &amp; Panel</a>
+          <a class="portfolio-pill" href="https://setaylabs.org/mini-split-btu-calculator/">Mini-Split BTU &amp; Tonnage</a>
+          <a class="portfolio-pill" href="https://setaylabs.org/voltage-drop-wire-size-calculator/">NEC Voltage Drop &amp; Wire Size</a>
+          <a class="portfolio-pill" href="https://setaylabs.org/roof-snow-load-calculator/">Roof Snow Load</a>
+          <a class="portfolio-pill" href="https://setaylabs.org/concrete-slab-bag-calculator/">Concrete Slab &amp; Bags</a>
+          <a class="portfolio-pill" href="https://setaylabs.org/freelance-hourly-rate-calculator/">Freelance Hourly &amp; Day Rate</a>
+          <a class="portfolio-pill" href="https://setaylabs.org/section-179-depreciation-calculator/">Section 179 Depreciation</a>
+          <a class="portfolio-pill" href="https://setaylabs.org/mileage-per-diem-deduction-calculator/">1099 Mileage &amp; Per Diem</a>
+          <a class="portfolio-pill current" aria-current="page" href="https://setaylabs.org/prorated-salary-calculator/">Prorated Salary &amp; Paycheck</a>
+        </div>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <div>&copy; 2026 Setay Labs. All calculations run locally in your browser.</div>
+      <div class="footer-links">
+        <a href="https://setaylabs.org/about/">About</a>
+        <a href="https://setaylabs.org/contact/">Contact</a>
+        <a href="https://setaylabs.org/privacy/">Privacy &amp; Cookie Policy</a>
+        <a href="https://setaylabs.org/terms/">Terms</a>
+        <a href="https://setaylabs.org/advertising-disclosure/">Advertising &amp; Affiliate Disclosure</a>
+      </div>
+    </footer>
+  </div>
+
+  <aside class="mobile-quick-dock" aria-label="Live prorated paycheck summary">
+    <div class="dock-metric">
+      <div class="dock-label">Prorated Gross / Net</div>
+      <div class="dock-value" id="dockGrossDisplay">$2,545.45</div>
+      <div class="dock-sub" id="dockNetDisplay">Est. Net: $1,934.55</div>
+    </div>
+    <button type="button" class="dock-btn" id="dockCopyBtn">Copy Breakdown</button>
+  </aside>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var PERIODS_PER_YEAR = {
+        semimonthly: 24,
+        biweekly: 26,
+        monthly: 12,
+        weekly: 52
+      };
+
+      var DEFAULT_STATE = {
+        annualSalary: 96000,
+        payFrequency: "semimonthly",
+        prorationMethod: "workdays",
+        totalPeriodDays: 11,
+        daysWorked: 7,
+        hoursPerDay: 8,
+        unpaidDaysOff: 0,
+        estimatedWithholdingPct: 24
+      };
+
+      var PRESETS = {
+        midMonthSemi: {
+          annualSalary: 96000,
+          payFrequency: "semimonthly",
+          prorationMethod: "workdays",
+          totalPeriodDays: 11,
+          daysWorked: 7,
+          hoursPerDay: 8,
+          unpaidDaysOff: 0,
+          estimatedWithholdingPct: 24
+        },
+        biweeklyPartial: {
+          annualSalary: 84000,
+          payFrequency: "biweekly",
+          prorationMethod: "workdays",
+          totalPeriodDays: 10,
+          daysWorked: 6,
+          hoursPerDay: 8,
+          unpaidDaysOff: 0,
+          estimatedWithholdingPct: 22
+        },
+        monthlyCalendar: {
+          annualSalary: 120000,
+          payFrequency: "monthly",
+          prorationMethod: "calendar",
+          totalPeriodDays: 30,
+          daysWorked: 19,
+          hoursPerDay: 8,
+          unpaidDaysOff: 0,
+          estimatedWithholdingPct: 26
+        },
+        unpaidPto: {
+          annualSalary: 78000,
+          payFrequency: "biweekly",
+          prorationMethod: "workdays",
+          totalPeriodDays: 10,
+          daysWorked: 10,
+          hoursPerDay: 8,
+          unpaidDaysOff: 2,
+          estimatedWithholdingPct: 20
+        }
+      };
+
+      function clampNumber(val, min, max, fallback) {
+        var n = Number(val);
+        if (!Number.isFinite(n)) return fallback;
+        if (n < min) return min;
+        if (n > max) return max;
+        return n;
+      }
+
+      function normalizeInputs(raw) {
+        var src = raw && typeof raw === "object" ? raw : {};
+        var payFrequency = Object.prototype.hasOwnProperty.call(PERIODS_PER_YEAR, src.payFrequency)
+          ? src.payFrequency
+          : DEFAULT_STATE.payFrequency;
+        var prorationMethod = src.prorationMethod === "calendar" ? "calendar" : "workdays";
+        var totalPeriodDays = Math.round(clampNumber(src.totalPeriodDays, 1, 31, DEFAULT_STATE.totalPeriodDays));
+        var daysWorked = Math.round(clampNumber(src.daysWorked, 0, 31, DEFAULT_STATE.daysWorked));
+        var unpaidDaysOff = Math.round(clampNumber(src.unpaidDaysOff, 0, 31, DEFAULT_STATE.unpaidDaysOff));
+
+        return {
+          annualSalary: clampNumber(src.annualSalary, 1000, 2000000, DEFAULT_STATE.annualSalary),
+          payFrequency: payFrequency,
+          prorationMethod: prorationMethod,
+          totalPeriodDays: totalPeriodDays,
+          daysWorked: daysWorked,
+          hoursPerDay: clampNumber(src.hoursPerDay, 1, 16, DEFAULT_STATE.hoursPerDay),
+          unpaidDaysOff: unpaidDaysOff,
+          estimatedWithholdingPct: clampNumber(
+            src.estimatedWithholdingPct,
+            0,
+            60,
+            DEFAULT_STATE.estimatedWithholdingPct
+          )
+        };
+      }
+
+      function calculateProratedSalary(raw) {
+        var input = normalizeInputs(raw);
+        var periodsPerYear = PERIODS_PER_YEAR[input.payFrequency];
+        var fullPeriodGross = input.annualSalary / periodsPerYear;
+        var cappedDaysWorked = Math.min(input.totalPeriodDays, input.daysWorked);
+        var netDaysPaid = Math.max(0, cappedDaysWorked - input.unpaidDaysOff);
+        var prorationRatio = input.totalPeriodDays > 0 ? netDaysPaid / input.totalPeriodDays : 0;
+        var proratedGross = fullPeriodGross * prorationRatio;
+        var periodDailyRate = input.totalPeriodDays > 0 ? fullPeriodGross / input.totalPeriodDays : 0;
+        var annualizedDailyRate = input.prorationMethod === "workdays"
+          ? input.annualSalary / 260
+          : input.annualSalary / 365;
+        var impliedHourlyRate = annualizedDailyRate / input.hoursPerDay;
+        var estimatedWithholding = proratedGross * (input.estimatedWithholdingPct / 100);
+        var estimatedNetPay = proratedGross - estimatedWithholding;
+
+        var warnings = [];
+        if (input.daysWorked > input.totalPeriodDays) {
+          warnings.push("Days worked exceeds total period days; capped at " + input.totalPeriodDays + " days.");
+        }
+        if (input.unpaidDaysOff > cappedDaysWorked) {
+          warnings.push("Unpaid days off exceeds days worked; net paid days floored at 0.");
+        }
+
+        return {
+          input: input,
+          periodsPerYear: periodsPerYear,
+          fullPeriodGross: fullPeriodGross,
+          netDaysPaid: netDaysPaid,
+          prorationRatio: prorationRatio,
+          proratedGross: proratedGross,
+          periodDailyRate: periodDailyRate,
+          annualizedDailyRate: annualizedDailyRate,
+          impliedHourlyRate: impliedHourlyRate,
+          estimatedWithholding: estimatedWithholding,
+          estimatedNetPay: estimatedNetPay,
+          warnings: warnings
+        };
+      }
+
+      var root = typeof window !== "undefined" ? window : globalThis;
+      root.calcEngine = {
+        PERIODS_PER_YEAR: PERIODS_PER_YEAR,
+        DEFAULT_STATE: DEFAULT_STATE,
+        PRESETS: PRESETS,
+        normalizeInputs: normalizeInputs,
+        calculateProratedSalary: calculateProratedSalary
+      };
+
+      if (typeof document === "undefined") {
+        return;
+      }
+
+      var fmtMoney = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+      function formatCurrency(val) {
+        return fmtMoney.format(val);
+      }
+
+      var els = {
+        annualSalary: document.getElementById("annualSalary"),
+        payFrequency: document.getElementById("payFrequency"),
+        prorationMethod: document.getElementById("prorationMethod"),
+        totalPeriodDays: document.getElementById("totalPeriodDays"),
+        daysWorked: document.getElementById("daysWorked"),
+        hoursPerDay: document.getElementById("hoursPerDay"),
+        unpaidDaysOff: document.getElementById("unpaidDaysOff"),
+        estimatedWithholdingPct: document.getElementById("estimatedWithholdingPct"),
+        validationBanner: document.getElementById("validationBanner"),
+        statusPill: document.getElementById("statusPill"),
+        proratedGrossDisplay: document.getElementById("proratedGrossDisplay"),
+        prorationMetaDisplay: document.getElementById("prorationMetaDisplay"),
+        estimatedNetDisplay: document.getElementById("estimatedNetDisplay"),
+        withholdingDisplay: document.getElementById("withholdingDisplay"),
+        fullPeriodDisplay: document.getElementById("fullPeriodDisplay"),
+        periodsPerYearDisplay: document.getElementById("periodsPerYearDisplay"),
+        periodDailyDisplay: document.getElementById("periodDailyDisplay"),
+        periodDailyNote: document.getElementById("periodDailyNote"),
+        impliedHourlyDisplay: document.getElementById("impliedHourlyDisplay"),
+        annualizedDailyNote: document.getElementById("annualizedDailyNote"),
+        svgRatioText: document.getElementById("svgRatioText"),
+        svgPaidRect: document.getElementById("svgPaidRect"),
+        svgUnpaidRect: document.getElementById("svgUnpaidRect"),
+        svgPaidLabel: document.getElementById("svgPaidLabel"),
+        svgGrossVal: document.getElementById("svgGrossVal"),
+        svgNetVal: document.getElementById("svgNetVal"),
+        tblFullGross: document.getElementById("tblFullGross"),
+        tblDaysRatio: document.getElementById("tblDaysRatio"),
+        tblProratedGross: document.getElementById("tblProratedGross"),
+        tblWithholding: document.getElementById("tblWithholding"),
+        tblNetPay: document.getElementById("tblNetPay"),
+        dockGrossDisplay: document.getElementById("dockGrossDisplay"),
+        dockNetDisplay: document.getElementById("dockNetDisplay"),
+        copySpecBtn: document.getElementById("copySpecBtn"),
+        copyLinkBtn: document.getElementById("copyLinkBtn"),
+        dockCopyBtn: document.getElementById("dockCopyBtn"),
+        copyFeedback: document.getElementById("copyFeedback")
+      };
+
+      var lastResult = null;
+
+      function readInputsFromDom() {
+        return {
+          annualSalary: els.annualSalary.value,
+          payFrequency: els.payFrequency.value,
+          prorationMethod: els.prorationMethod.value,
+          totalPeriodDays: els.totalPeriodDays.value,
+          daysWorked: els.daysWorked.value,
+          hoursPerDay: els.hoursPerDay.value,
+          unpaidDaysOff: els.unpaidDaysOff.value,
+          estimatedWithholdingPct: els.estimatedWithholdingPct.value
+        };
+      }
+
+      function writeInputsToDom(state) {
+        els.annualSalary.value = state.annualSalary;
+        els.payFrequency.value = state.payFrequency;
+        els.prorationMethod.value = state.prorationMethod;
+        els.totalPeriodDays.value = state.totalPeriodDays;
+        els.daysWorked.value = state.daysWorked;
+        els.hoursPerDay.value = state.hoursPerDay;
+        els.unpaidDaysOff.value = state.unpaidDaysOff;
+        els.estimatedWithholdingPct.value = state.estimatedWithholdingPct;
+      }
+
+      function syncUrlFromState(state) {
+        var params = new URLSearchParams();
+        params.set("sal", String(state.annualSalary));
+        params.set("freq", state.payFrequency);
+        params.set("meth", state.prorationMethod);
+        params.set("tot", String(state.totalPeriodDays));
+        params.set("wrk", String(state.daysWorked));
+        params.set("hrs", String(state.hoursPerDay));
+        params.set("unp", String(state.unpaidDaysOff));
+        params.set("tax", String(state.estimatedWithholdingPct));
+        var nextUrl = window.location.pathname + "?" + params.toString();
+        window.history.replaceState(null, "", nextUrl);
+      }
+
+      function loadStateFromUrl() {
+        var params = new URLSearchParams(window.location.search);
+        if (!params.has("sal") && !params.has("freq")) {
+          return null;
+        }
+        return normalizeInputs({
+          annualSalary: params.get("sal"),
+          payFrequency: params.get("freq"),
+          prorationMethod: params.get("meth"),
+          totalPeriodDays: params.get("tot"),
+          daysWorked: params.get("wrk"),
+          hoursPerDay: params.get("hrs"),
+          unpaidDaysOff: params.get("unp"),
+          estimatedWithholdingPct: params.get("tax")
+        });
+      }
+
+      function updateUI(shouldSyncUrl) {
+        var raw = readInputsFromDom();
+        var res = calculateProratedSalary(raw);
+        lastResult = res;
+
+        var pctText = (res.prorationRatio * 100).toFixed(2) + "%";
+        var grossText = formatCurrency(res.proratedGross);
+        var netText = formatCurrency(res.estimatedNetPay);
+        var fullText = formatCurrency(res.fullPeriodGross);
+        var whText = formatCurrency(res.estimatedWithholding);
+
+        els.proratedGrossDisplay.textContent = grossText;
+        els.prorationMetaDisplay.textContent =
+          res.netDaysPaid + " of " + res.input.totalPeriodDays + " days paid (" + pctText + " of " + fullText + " full period)";
+
+        els.estimatedNetDisplay.textContent = netText;
+        els.withholdingDisplay.textContent =
+          "Withholding: -" + whText + " (" + res.input.estimatedWithholdingPct.toFixed(1) + "%)";
+
+        els.fullPeriodDisplay.textContent = fullText;
+        els.periodsPerYearDisplay.textContent = res.periodsPerYear + " pay periods per year";
+
+        els.periodDailyDisplay.textContent = formatCurrency(res.periodDailyRate);
+        els.periodDailyNote.textContent = "Full period across " + res.input.totalPeriodDays + " days";
+
+        els.impliedHourlyDisplay.textContent = formatCurrency(res.impliedHourlyRate);
+        els.annualizedDailyNote.textContent =
+          "Annualized: " + formatCurrency(res.annualizedDailyRate) + " per day";
+
+        if (res.netDaysPaid === 0) {
+          els.statusPill.textContent = "Zero Paid Days";
+          els.statusPill.className = "status-pill danger";
+        } else if (res.netDaysPaid < res.input.totalPeriodDays) {
+          els.statusPill.textContent = "Partial Period";
+          els.statusPill.className = "status-pill warn";
+        } else {
+          els.statusPill.textContent = "Full Period";
+          els.statusPill.className = "status-pill pass";
+        }
+
+        if (res.warnings.length > 0) {
+          els.validationBanner.textContent = res.warnings.join(" ");
+          els.validationBanner.className = "validation-banner warn";
+        } else {
+          els.validationBanner.textContent = "";
+          els.validationBanner.className = "validation-banner";
+        }
+
+        var barWidth = 484;
+        var paidW = Math.round(barWidth * res.prorationRatio);
+        var unpaidCapped = Math.min(res.input.totalPeriodDays - res.netDaysPaid, res.input.unpaidDaysOff);
+        var unpaidRatio = res.input.totalPeriodDays > 0 ? unpaidCapped / res.input.totalPeriodDays : 0;
+        var unpaidW = Math.max(0, Math.min(barWidth - paidW, Math.round(barWidth * unpaidRatio)));
+
+        els.svgPaidRect.setAttribute("width", String(paidW));
+        els.svgUnpaidRect.setAttribute("x", String(18 + paidW));
+        els.svgUnpaidRect.setAttribute("width", String(unpaidW));
+        els.svgRatioText.textContent = pctText + " Paid";
+        els.svgPaidLabel.textContent = paidW >= 78 ? res.netDaysPaid + " paid days" : "";
+        els.svgGrossVal.textContent = grossText;
+        els.svgNetVal.textContent = netText;
+
+        els.tblFullGross.textContent = fullText;
+        els.tblDaysRatio.textContent = res.netDaysPaid + " / " + res.input.totalPeriodDays + " (" + pctText + ")";
+        els.tblProratedGross.textContent = grossText;
+        els.tblWithholding.textContent = "-" + whText;
+        els.tblNetPay.textContent = netText;
+
+        els.dockGrossDisplay.textContent = grossText;
+        els.dockNetDisplay.textContent = "Est. Net: " + netText;
+
+        if (shouldSyncUrl) {
+          syncUrlFromState(res.input);
+        }
+      }
+
+      function setFeedback(msg) {
+        els.copyFeedback.textContent = msg;
+        window.setTimeout(function () {
+          if (els.copyFeedback.textContent === msg) {
+            els.copyFeedback.textContent = "";
+          }
+        }, 3000);
+      }
+
+      function copyBreakdown() {
+        if (!lastResult) return;
+        var r = lastResult;
+        var lines = [
+          "Prorated Salary & Paycheck Breakdown (Setay Labs)",
+          "------------------------------------------------",
+          "Annual Salary: " + formatCurrency(r.input.annualSalary),
+          "Pay Frequency: " + r.input.payFrequency + " (" + r.periodsPerYear + " periods per year)",
+          "Proration Basis: " + r.input.prorationMethod,
+          "Net Days Paid: " + r.netDaysPaid + " of " + r.input.totalPeriodDays + " (" + (r.prorationRatio * 100).toFixed(2) + "%)",
+          "Full Period Gross: " + formatCurrency(r.fullPeriodGross),
+          "Prorated Gross Pay: " + formatCurrency(r.proratedGross),
+          "Period Daily Rate: " + formatCurrency(r.periodDailyRate) + " per day",
+          "Annualized Daily Rate: " + formatCurrency(r.annualizedDailyRate) + " per day",
+          "Implied Hourly Rate: " + formatCurrency(r.impliedHourlyRate) + " per hr",
+          "Estimated Withholding (" + r.input.estimatedWithholdingPct.toFixed(1) + "%): -" + formatCurrency(r.estimatedWithholding),
+          "Estimated Net Take-Home: " + formatCurrency(r.estimatedNetPay)
+        ];
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lines.join("\n")).then(function () {
+            setFeedback("Paycheck breakdown copied to clipboard.");
+          }).catch(function () {
+            setFeedback("Clipboard unavailable; copy manually from summary.");
+          });
+        }
+      }
+
+      function copyShareLink() {
+        if (!lastResult) return;
+        syncUrlFromState(lastResult.input);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href).then(function () {
+            setFeedback("Shareable calculation link copied.");
+          }).catch(function () {
+            setFeedback("Link updated in browser address bar.");
+          });
+        }
+      }
+
+      var inputIds = [
+        "annualSalary",
+        "payFrequency",
+        "prorationMethod",
+        "totalPeriodDays",
+        "daysWorked",
+        "hoursPerDay",
+        "unpaidDaysOff",
+        "estimatedWithholdingPct"
+      ];
+
+      inputIds.forEach(function (id) {
+        var el = document.getElementById(id);
+        el.addEventListener("input", function () {
+          document.querySelectorAll(".preset-btn").forEach(function (b) {
+            b.classList.remove("active");
+          });
+          updateUI(true);
+        });
+        el.addEventListener("change", function () {
+          updateUI(true);
+        });
+      });
+
+      document.querySelectorAll(".preset-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-preset");
+          if (PRESETS[key]) {
+            document.querySelectorAll(".preset-btn").forEach(function (b) {
+              b.classList.remove("active");
+            });
+            btn.classList.add("active");
+            writeInputsToDom(PRESETS[key]);
+            updateUI(true);
+          }
+        });
+      });
+
+      els.copySpecBtn.addEventListener("click", copyBreakdown);
+      els.dockCopyBtn.addEventListener("click", copyBreakdown);
+      els.copyLinkBtn.addEventListener("click", copyShareLink);
+
+      var urlState = loadStateFromUrl();
+      if (urlState) {
+        writeInputsToDom(urlState);
+        document.querySelectorAll(".preset-btn").forEach(function (b) {
+          b.classList.remove("active");
+        });
+      }
+      updateUI(false);
+    })();
+  </script>
+</body>
+</html>
